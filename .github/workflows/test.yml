@@ -49,21 +49,21 @@ jobs:
       run: tox
       env:
         PYTEST_MAJOR_VERSION: 8
-        PYTEST_PLUGINS: pytest_github_actions_annotate_failures
+        PYTEST_PLUGINS: pytest_github_actions
 
     - name: Run tests with PyTest 7
       run: tox
       if: runner.os != 'Windows'
       env:
         PYTEST_MAJOR_VERSION: 7
-        PYTEST_PLUGINS: pytest_github_actions_annotate_failures
+        PYTEST_PLUGINS: pytest_github_actions
 
     - name: Run tests with PyTest 6
       run: tox
       if: runner.os != 'Windows' && matrix.python-version != '3.14'
       env:
         PYTEST_MAJOR_VERSION: 6
-        PYTEST_PLUGINS: pytest_github_actions_annotate_failures
+        PYTEST_PLUGINS: pytest_github_actions
 
   post-test:
     name: All tests passed
